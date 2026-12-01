@@ -84,7 +84,7 @@ namespace aoc::day_1
 	{
 		const auto input_file = aoc::find_input<Type>();
 
-		auto scope = aoc::scope<std::milli>(std::format("Day 1 ({})", file));
+		auto scope = aoc::scope<std::milli>(std::format("{}", file));
 		const auto tally = timed("Input parsing", 
 		  [&] { return get_input(input_file); }, 
 		  [](const auto& result) { return std::format("found {} ids", result.size()); }
@@ -101,6 +101,7 @@ namespace aoc::day_1
 
 int main()
 {
-	aoc::day_1::run<aoc::run_type::example>("example.txt");
-	aoc::day_1::run<aoc::run_type::real>("input.txt");
+	auto scope = aoc::scope<std::milli>("Day 1");
+	aoc::day_1::run<aoc::run_type::example>("example");
+	aoc::day_1::run<aoc::run_type::real>("input");
 }
