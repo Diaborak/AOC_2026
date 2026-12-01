@@ -1,6 +1,5 @@
 ﻿#include <algorithm>
 #include <array>
-#include <cassert>
 #include <charconv>
 #include <cstdint>
 #include <filesystem>
@@ -83,7 +82,7 @@ namespace aoc::day_1
 	template<run_type Type>
 	static void run(const std::string_view file)
 	{
-		const std::filesystem::path input_file = aoc::find_input<Type>();
+		const auto input_file = aoc::find_input<Type>();
 
 		auto scope = aoc::scope<std::milli>(std::format("Day 1 ({})", file));
 		const auto tally = timed("Input parsing", 
