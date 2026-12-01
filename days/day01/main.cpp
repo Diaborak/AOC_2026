@@ -12,8 +12,8 @@
 #include <system_error>
 #include <unordered_map>
 
-#include "helpers.h"
-#include "timing.h"
+#include <aoc/helpers.h>
+#include <aoc/timing.h>
 
 namespace aoc::day_1
 {
@@ -54,7 +54,7 @@ namespace aoc::day_1
 	{
 		std::unordered_map<uint32_t, uint32_t> tally{};
 
-		std::ifstream file = aoc::skip_utf8_bom(std::ifstream{ std::string(input_file) });
+		std::ifstream file = skip_utf8_bom(std::ifstream{ std::string(input_file) });
 
 		std::string line;
 

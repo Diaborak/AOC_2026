@@ -429,3 +429,6 @@ build/
 
 # Advent of Code puzzle inputs must not be shared
 input.txt
+
+# JetBrains Rider / CLion
+.idea/

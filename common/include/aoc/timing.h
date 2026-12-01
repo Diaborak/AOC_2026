@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include <print>
-#include "stopwatch.h"
+#include <aoc/stopwatch.h>
 
 namespace aoc
 {
