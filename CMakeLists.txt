@@ -11,5 +11,3 @@ include(aoc)
 
 add_subdirectory(common)
 add_subdirectory(days)
-
-aoc_day(day_template ${CMAKE_CURRENT_SOURCE_DIR}/template)
