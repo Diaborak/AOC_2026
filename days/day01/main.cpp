@@ -93,11 +93,11 @@ namespace aoc::day_1
 		auto to_result = [](const auto& array) { return std::ranges::fold_left(array, 1, std::multiplies{}); };
 		auto print = [&](const auto& result) { return std::format("intermediate: {}, result: {}", result, to_result(result)); };
 
-		const auto part_one_result = timed("Part one", [&] { return part_one(tally); }, print);
-		assert(to_result(part_one_result) == 186276);
+		timed("Part one", [&] { return part_one(tally); }, print);
+		assert(to_result(part_one(tally)) == 186276);
 
-		const auto part_two_result = timed("Part two", [&] { return part_two(tally); }, print);
-		assert(to_result(part_two_result) == 193050);
+		timed("Part two", [&] { return part_two(tally); }, print);
+		assert(to_result(part_two(tally)) == 193050);
 	}
 	
 	static void real()
