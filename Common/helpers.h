@@ -1,11 +1,10 @@
 ﻿#pragma once
 #include <cstring>
-#include <istream>
 
 namespace aoc
 {
 	template<typename Stream>
-	inline Stream skip_utf8_bom(Stream stream)
+	[[nodiscard]] Stream skip_utf8_bom(Stream stream)
 	{
 		const auto pos = stream.tellg();
 

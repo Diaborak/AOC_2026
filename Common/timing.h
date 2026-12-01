@@ -14,9 +14,13 @@ namespace aoc
 			const std::chrono::duration<double, Unit> duration{ elapsed };
 			const auto indent = depth * 2;
 			if (details.empty())
+			{
 				std::println("{:{}}[{}] {:.1f}{:%q}", "", indent, label, duration.count(), duration);
+			}
 			else
+			{
 				std::println("{:{}}[{}] {} in {:.1f}{:%q}", "", indent, label, details, duration.count(), duration);
+			}
 		}
 	}
 
@@ -26,9 +30,9 @@ namespace aoc
 	};
 
 	template<typename Unit = std::micro, typename Func, typename Print = no_print>
-	auto timed(std::string_view label, Func&& func, Print&& print = {})
+	auto timed(const std::string_view label, Func&& func, Print&& print = {})
 	{
-		stopwatch sw{};
+		const stopwatch sw{};
 		if constexpr (std::is_void_v<std::invoke_result_t<Func&>>)
 		{
 			std::invoke(func);
@@ -47,23 +51,23 @@ namespace aoc
 	class scope
 	{
 	public:
-		explicit scope(std::string_view label) : m_label(label)
+		explicit scope(const std::string_view label) : m_label_(label)
 		{
-			std::println("{}[{}]", std::string(detail::depth * 2, ' '), m_label);
+			std::println("{}[{}]", std::string(detail::depth * 2, ' '), m_label_);
 			++detail::depth;
 		}
 
 		~scope()
 		{
 			--detail::depth;
-			detail::print<Unit>(m_label, "done", m_sw.duration());
+			detail::print<Unit>(m_label_, "done", m_sw_.duration());
 		}
 
 		scope(const scope&) = delete;
 		scope& operator=(const scope&) = delete;
 
 	private:
-		std::string m_label;
-		stopwatch m_sw{};
+		std::string m_label_{};
+		stopwatch m_sw_{};
 	};
 }

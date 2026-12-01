@@ -1,16 +1,17 @@
-﻿#include <iostream>
-#include <fstream>
-#include <string>
-#include <unordered_map>
-#include <cstdint>
+﻿#include <algorithm>
 #include <array>
-#include <functional>
-#include <algorithm>
-#include <string_view>
 #include <charconv>
+#include <cstdint>
 #include <format>
-#include <system_error>
+#include <fstream>
+#include <functional>
+#include <iostream>
 #include <ratio>
+#include <string>
+#include <string_view>
+#include <system_error>
+#include <unordered_map>
+
 #include "helpers.h"
 #include "timing.h"
 
@@ -19,7 +20,7 @@ namespace aoc::day_1
 	namespace detail
 	{
 		template<size_t Size = 3, typename Pred = std::ranges::less>
-		std::array<uint32_t, Size> part_shared(std::unordered_map<uint32_t, uint32_t> tally, Pred pred = {})
+		static std::array<uint32_t, Size> part_shared(std::unordered_map<uint32_t, uint32_t> tally, Pred pred = {})
 		{
 			std::array<uint32_t, Size> max_elements{};
 
@@ -49,7 +50,7 @@ namespace aoc::day_1
 		return detail::part_shared(tally, std::ranges::greater{});
 	}
 
-	static std::unordered_map<uint32_t, uint32_t> get_input(std::string_view input_file)
+	static std::unordered_map<uint32_t, uint32_t> get_input(const std::string_view input_file)
 	{
 		std::unordered_map<uint32_t, uint32_t> tally{};
 
@@ -63,8 +64,7 @@ namespace aoc::day_1
 			const char* end = line.data() + line.size();
 			uint32_t value{};
 
-			auto [ptr, ec] = std::from_chars(begin, end, value);
-			if (ec == std::errc{})
+			if (auto [ptr, ec] = std::from_chars(begin, end, value); ec == std::errc{})
 			{
 				tally[value]++;
 			}

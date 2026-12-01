@@ -8,19 +8,19 @@ namespace aoc
 		using clock = std::chrono::high_resolution_clock;
 
 	public:
-		stopwatch() : m_start(clock().now()) {}
+		stopwatch() : m_start_(clock().now()) {}
 
 		void restart()
 		{
-			m_start = clock().now();
+			m_start_ = clock().now();
 		}
 
-		std::chrono::nanoseconds duration() const
+		[[nodiscard]] std::chrono::nanoseconds duration() const
 		{
-			return clock().now() - m_start;
+			return clock().now() - m_start_;
 		}
 
 	private:
-		clock::time_point m_start;
+		clock::time_point m_start_;
 	};
 }
