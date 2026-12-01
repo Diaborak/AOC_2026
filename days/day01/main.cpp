@@ -80,47 +80,28 @@ namespace aoc::day_1
 		return tally;
 	}
 
-	static void example()
+	template<run_type Type>
+	static void run(const std::string_view file)
 	{
-		const std::filesystem::path input_file = find_input("example.txt");
+		const std::filesystem::path input_file = aoc::find_input<Type>();
 
-		auto scope = aoc::scope<std::milli>("Day 1 (example)");
+		auto scope = aoc::scope<std::milli>(std::format("Day 1 ({})", file));
 		const auto tally = timed("Input parsing", 
 		  [&] { return get_input(input_file); }, 
 		  [](const auto& result) { return std::format("found {} ids", result.size()); }
 		);
 
 		auto to_result = [](const auto& array) { return std::ranges::fold_left(array, 1, std::multiplies{}); };
-		auto print = [&](const auto& result) { return std::format("intermediate: {}, result: {}", result, to_result(result)); };
-
-		timed("Part one", [&] { return part_one(tally); }, print);
-		assert(to_result(part_one(tally)) == 186276);
-
-		timed("Part two", [&] { return part_two(tally); }, print);
-		assert(to_result(part_two(tally)) == 193050);
-	}
-	
-	static void real()
-	{
-		const std::filesystem::path input_file = find_input("input.txt");
-
-		auto scope = aoc::scope<std::milli>("Day 1");
-		const auto tally = timed("Input parsing", 
-			[&] { return get_input(input_file); }, 
-			[](const auto& result) { return std::format("found {} ids", result.size()); }
-		);
-
-		auto to_result = [](const auto& array) { return std::ranges::fold_left(array, 1, std::multiplies{}); };
-		auto print = [&](const auto& result) { return std::format("intermediate: {}, result: {}", result, to_result(result)); };
-
-		timed("Part one", [&] { return part_one(tally); }, print);
-
-		timed("Part two", [&] { return part_two(tally); }, print);
+		auto print = [&](const auto& result) { return std::format("result: {}", result); };
+		
+		assert_result<Type>(186276, timed("Part one", [&] { return to_result(part_one(tally)); }, print), "Part one failed");
+		
+		assert_result<Type>(193050, timed("Part two", [&] { return to_result(part_two(tally)); }, print), "Part two failed");
 	}
 }
 
 int main()
 {
-	aoc::day_1::example();
-	aoc::day_1::real();
+	aoc::day_1::run<aoc::run_type::example>("example.txt");
+	aoc::day_1::run<aoc::run_type::real>("input.txt");
 }

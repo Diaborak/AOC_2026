@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include <cstring>
+#include <iostream>
 
 namespace aoc
 {
@@ -18,5 +19,23 @@ namespace aoc
 		}
 
 		return stream;
+	}
+	
+	enum struct run_type
+	{
+		example,
+		real
+	};
+
+	template<run_type RunType>
+	void assert_result(auto&& expected, auto&& result, const std::string_view message)
+	{
+		if constexpr (RunType == run_type::example)
+		{
+			if (expected != result)
+			{
+				std::println(std::cerr, "{}: expected {}, got {}", message, expected, result);
+			}
+		}
 	}
 }

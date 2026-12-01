@@ -1,14 +1,8 @@
 file(GLOB_RECURSE headers CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/include/*.h)
 file(GLOB_RECURSE sources CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
 
-# A STATIC library without sources is a CMake error, so stay INTERFACE until src/ has a .cpp.
-if(sources)
-    add_library(aoc_common STATIC ${sources})
-    set(scope PUBLIC)
-else()
-    add_library(aoc_common INTERFACE)
-    set(scope INTERFACE)
-endif()
+add_library(aoc_common STATIC ${sources})
+set(scope PUBLIC)
 add_library(aoc::common ALIAS aoc_common)
 
 target_sources(aoc_common ${scope}
