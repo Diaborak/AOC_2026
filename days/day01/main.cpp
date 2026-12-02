@@ -90,7 +90,7 @@ namespace aoc::day_1
 		  [](const auto& result) { return std::format("found {} ids", result.size()); }
 		);
 
-		auto to_result = [](const auto& array) { return std::ranges::fold_left(array, 1, std::multiplies{}); };
+		auto to_result = [](const auto& array) { return std::ranges::fold_left(array, 1u, std::multiplies{}); };
 		auto print = [&](const auto& result) { return std::format("result: {}", result); };
 		
 		assert_result<Type>(186276, timed("Part one", [&] { return to_result(part_one(tally)); }, print), "Part one failed");
@@ -102,6 +102,13 @@ namespace aoc::day_1
 int main()
 {
 	auto scope = aoc::scope<std::milli>("Day 1");
-	aoc::day_1::run<aoc::run_type::example>("example");
-	aoc::day_1::run<aoc::run_type::real>("input");
+	try
+	{
+		aoc::day_1::run<aoc::run_type::example>("example");
+		aoc::day_1::run<aoc::run_type::real>("input");
+	}
+	catch (const std::exception& ex)
+	{
+		std::println(std::cerr, "{}", ex.what());
+	}
 }

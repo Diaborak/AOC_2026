@@ -1,4 +1,4 @@
-function(aoc_day name dir)
+﻿function(aoc_day name dir)
     file(GLOB_RECURSE sources CONFIGURE_DEPENDS ${dir}/*.cpp)
     add_executable(${name} ${sources})
     target_link_libraries(${name} PRIVATE aoc::common)
