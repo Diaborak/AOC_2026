@@ -1,11 +1,8 @@
 ﻿#include <iostream>
 #include <array>
-#include <print>
 #include <string>
 #include <utility>
-#include <iostream>
 #include <fstream>
-#include <unordered_map>
 #include <algorithm>
 
 #include <aoc/timing.h>
@@ -35,15 +32,16 @@ namespace aoc::day_2
 	class robot
 	{
 	public:
-		robot(std::string instructions) : m_instructions_(std::move(instructions)) , m_current_pos_(m_instructions_.begin())
+		robot(std::string instructions) : m_instructions_(std::move(instructions))
 		{ }
 
 		uint32_t run_part_one(auto&& generator)
 		{
-			while (m_current_pos_ != m_instructions_.end())
+			while (!m_instructions_.empty())
 			{
-				while (generator(++m_distance_) != *m_current_pos_) {}
-				m_current_pos_++;
+				auto current_pos = m_instructions_.begin();
+				while (generator(++m_distance_) != *current_pos) {}
+				m_instructions_.erase(current_pos);
 			}
 			return m_distance_;
 		}
@@ -69,7 +67,6 @@ namespace aoc::day_2
 
 	private:
 		std::string m_instructions_;
-		std::string::iterator m_current_pos_;
 		uint32_t m_distance_ = 0;
 	};
 
