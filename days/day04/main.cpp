@@ -83,7 +83,7 @@ namespace aoc::day_4
 	
 	static std::optional<barcode_printer> try_build_printer(const barcode& barcode, const size_t length)
 	{
-		barcode_printer printer{ std::vector(length, any)};
+		barcode_printer printer{ std::vector(length, any) };
 
 		for (const std::vector<char>& letters = barcode.value(); 
 			const auto [position, letter] : letters | std::views::enumerate)
@@ -106,8 +106,8 @@ namespace aoc::day_4
 				return printer->size();
 			}
 		}
-
-		return 1;
+		
+		return 0;
 	}
 	
 	static int run_part_one(const std::vector<barcode>& barcodes)
