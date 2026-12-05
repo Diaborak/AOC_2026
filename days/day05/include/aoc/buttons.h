@@ -1,8 +1,5 @@
 ﻿#pragma once
-#include <algorithm>
-#include <charconv>
-#include <iosfwd>
-#include <sstream>
+
 
 namespace aoc::day_5
 {
@@ -34,15 +31,20 @@ namespace aoc::day_5
     class add_button : public button
     {
     public:
-        explicit add_button(int value) : m_value_(value) { }
+        explicit add_button(int value) : m_value_(value)
+        {
+            for (int v = value; v >= 10; v /= 10) m_shift_ *= 10;
+            m_shift_ *= 10;
+        }
 		
         int press(int input) const override
         {
-            return input * 10 + m_value_;
+            return input * m_shift_ + m_value_;
         }
 		
     private:
-        int m_value_;
+        int m_value_{};
+        int m_shift_{ 1 };
     };
 	
     class multiply_button : public button
@@ -80,12 +82,19 @@ namespace aoc::day_5
 		
         int press(int input) const override
         {
-            std::stringstream ss{};
-            ss << input;
-            auto str = ss.str();
-            std::ranges::replace(str, '0' + m_from_, '0' + m_to_);
-            std::from_chars(str.data(), str.data() + str.size(), input);
-            return input;
+            int output{ 0 };
+            int position{ 1 };
+            for (; input > 0; input /= 10)
+            {
+                int digit = input % 10;
+                if (digit == m_from_)
+                {
+                    digit = m_to_;
+                }
+                output += digit * position;
+                position *= 10;
+            }
+            return output;
         }
 		
     private:
@@ -99,9 +108,11 @@ namespace aoc::day_5
         int press(int input) const override
         {
             int output{ 0 };
-            for (int i = 0; input > 0; input /= 8, ++i)
+            int position{ 1 };
+            for (; input > 0; input /= 8)
             {
-                output = output + (input % 8) * std::pow(10, i);
+                output = output + (input % 8) * position;
+                position *= 10;
             }
             return output;
         }
