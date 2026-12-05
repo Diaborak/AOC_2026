@@ -21,49 +21,41 @@ namespace aoc::day_5
 	
 	static std::unique_ptr<button> parse_button_code(const std::string& input)
 	{
-		static const std::regex add_pattern{R"(\[\d\])"};
-		static const std::regex multiply_pattern{R"(\[\*\d\])"};
-		static const std::regex divide_pattern{R"(\[/\d\])"};
-		static const std::regex exchange_pattern{R"(\[\d->\d\])"};
+		static const std::regex add_pattern{R"(\[(\d+)\])"};
+		static const std::regex multiply_pattern{R"(\[\*(\d+)\])"};
+		static const std::regex divide_pattern{R"(\[/(\d+)\])"};
+		static const std::regex exchange_pattern{R"(\[(\d+)->(\d+)\])"};
 		static const std::regex octal_pattern{R"(\[oct\])"};
 		static const std::regex backspace_pattern{R"(\[bksp\])"};
-		
-		if (std::regex_search(input, add_pattern))
+
+		std::smatch match;
+
+		if (std::regex_match(input, match, add_pattern))
 		{
-			int number{ };
-			std::from_chars(input.data() + 1, input.data() + input.size() - 1, number);
-			return std::make_unique<add_button>(number);
+			return std::make_unique<add_button>(std::stoi(match[1]));
 		}
-		
-		if (std::regex_search(input, multiply_pattern))
+
+		if (std::regex_match(input, match, multiply_pattern))
 		{
-			int number{ };
-			std::from_chars(input.data() + 2, input.data() + input.size() - 1, number);
-			return std::make_unique<multiply_button>(number);
+			return std::make_unique<multiply_button>(std::stoi(match[1]));
 		}
-		
-		if (std::regex_search(input, divide_pattern))
+
+		if (std::regex_match(input, match, divide_pattern))
 		{
-			int number{ };
-			std::from_chars(input.data() + 2, input.data() + input.size() - 1, number);
-			return std::make_unique<divide_button>(number);
+			return std::make_unique<divide_button>(std::stoi(match[1]));
 		}
-		
-		if (std::regex_search(input, exchange_pattern))
+
+		if (std::regex_match(input, match, exchange_pattern))
 		{
-			int from_number{ };
-			int to_number{ };
-			std::from_chars(input.data() + 1, input.data() + input.size() - 4, from_number);
-			std::from_chars(input.data() + 4, input.data() + input.size() - 1, to_number);
-			return std::make_unique<exchange_button>(from_number, to_number);
+			return std::make_unique<exchange_button>(std::stoi(match[1]), std::stoi(match[2]));
 		}
-		
-		if (std::regex_search(input, octal_pattern))
+
+		if (std::regex_match(input, octal_pattern))
 		{
 			return std::make_unique<octal_button>();
 		}
-		
-		if (std::regex_search(input, backspace_pattern))
+
+		if (std::regex_match(input, backspace_pattern))
 		{
 			return std::make_unique<backspace_button>();
 		}
