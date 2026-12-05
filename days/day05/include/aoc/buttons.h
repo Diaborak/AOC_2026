@@ -111,7 +111,7 @@ namespace aoc::day_5
             int position{ 1 };
             for (; input > 0; input /= 8)
             {
-                output = output + (input % 8) * position;
+                output += input % 8 * position;
                 position *= 10;
             }
             return output;
